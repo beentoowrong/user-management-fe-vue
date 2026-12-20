@@ -1,11 +1,14 @@
 import { createApp } from 'vue'
 import './style.css'
 import App from './App.vue'
-import { vueQueryPlugin } from '@tanstack/vue-query'
+import { VueQueryPlugin } from '@tanstack/vue-query'
+import routes from "./routes"
 
 const app = createApp(App)
 
 // Use VueQueryLogin
-app.use(vueQueryPlugin)
+app.use(VueQueryPlugin)
+
+app.use(routes)
 
 app.mount('#app')
