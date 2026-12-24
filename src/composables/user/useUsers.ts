@@ -2,7 +2,7 @@
 import { useQuery } from '@tanstack/vue-query';
 
 //import service Api
-import Api from '../service/api';
+import Api from '../../service/api';
 
 // import js-cookie
 import Cookies from 'js-cookie';
