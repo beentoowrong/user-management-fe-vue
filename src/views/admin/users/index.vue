@@ -1,12 +1,36 @@
 <script setup lang="ts">
+// import useQueryClient dari tanstack
+import { useQueryClient } from '@tanstack/vue-query';
+
 // import composables useUsers
 import { useUsers } from '../../../composables/user/useUsers';
+
+// import composable useUserDelete
+import { useUserDelete } from '../../../composables/user/useUserDelete';
+
 
 // import sidebarMenu component
 import SidebarMenu from '../../../components/SidebarMenu.vue';
 
+// initialize query client
+const queryClient = useQueryClient()
+
 // Get user
 const { data: users, isLoading, isError, error } = useUsers()
+
+const { mutate, isPending } = useUserDelete()
+
+const handleDelete = (id: number) => {
+    if (confirm('Are you sure want to delete user?')) {
+    // call delete user mutation
+        mutate(id, {
+          onSuccess: () => {
+              // invalidate users query to refresh the list
+              queryClient.invalidateQueries({ queryKey: ['users'] })
+          },
+        })
+  }
+}
 
 </script>
 
@@ -51,7 +75,9 @@ const { data: users, isLoading, isError, error } = useUsers()
                                     class="btn btn-sm btn-primary rounded-4 shadow-sm border-0 me-2"
                                 >   Edit
                                 </router-link>
-                                <button class="btn btn-sm btn-danger rounded-4 shadow-sm border-0">DELETE</button>
+                                <button @click="handleDelete(user.id)" :disabled="isPending" class="btn btn-sm btn-danger rounded-4 shadow-sm border-0">
+                                    {{ isPending ? 'DELETING...' : 'DELETE' }}
+                                </button>
                             </td>
                         </tr>
                     </tbody>
